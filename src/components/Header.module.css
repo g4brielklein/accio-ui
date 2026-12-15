@@ -1,0 +1,13 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--grey-700);
+    padding: 4.5rem 0 5rem;
+    gap: 0.5rem;
+
+    .logo {
+        width: 2rem;
+    }
+}
