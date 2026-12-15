@@ -22,4 +22,5 @@
 
 html {
     background: var(--grey-600);
+    font-family: "Inter", sans-serif;
 }
