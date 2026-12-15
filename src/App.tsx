@@ -1,7 +1,14 @@
 import { Header } from './components/Header';
+import { TaskInput } from './components/TaskInput';
 
 import './global.css';
+import styles from './App.module.css';
 
 export function App() {
-  return <Header />
+  return (
+    <div className={styles.app}>
+      <Header />
+      <TaskInput />
+    </div>
+  )
 }
