@@ -1,0 +1,34 @@
+.taskList {
+    border: 1px solid var(--blue-dark);
+
+    display: flex;
+    flex-direction: column;
+    width: 46rem;
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        
+        .listInfo {
+            display: flex;
+            gap: 0.5rem;
+
+            p {
+                color: var(--blue);
+                font-weight: bold;
+                font-size: 0.875rem;
+            }
+
+            span {
+                display: flex;
+                align-items: center;
+                background: var(--grey-400);
+                border-radius: 8px;
+                padding: 0.125rem 0.5rem;
+                font-size: 0.75rem;
+                color: var(--grey-200);
+                font-weight: bold;
+            }
+        }
+    }
+}

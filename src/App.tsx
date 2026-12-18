@@ -14,7 +14,9 @@ export function App() {
         <TaskInput />
       </div>
 
-      <TaskList />
+      <div className={styles.taskListWrapper}>
+        <TaskList />
+      </div>
     </div>
   )
 }

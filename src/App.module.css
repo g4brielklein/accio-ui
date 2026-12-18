@@ -6,4 +6,8 @@
     .taskInputWrapper {
         margin-top: -27px;
     }
+
+    .taskListWrapper {
+        margin-top: 4rem;
+    }
 }
