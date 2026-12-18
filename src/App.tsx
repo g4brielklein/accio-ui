@@ -8,7 +8,10 @@ export function App() {
   return (
     <div className={styles.app}>
       <Header />
-      <TaskInput />
+
+      <div className={styles.taskInputWrapper}>
+        <TaskInput />
+      </div>
     </div>
   )
 }
