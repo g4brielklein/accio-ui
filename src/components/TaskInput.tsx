@@ -1,9 +1,22 @@
+import { PlusCircleIcon } from "@phosphor-icons/react";
+
 import styles from './TaskInput.module.css';
 
 export function TaskInput() {
     return (
-        <div className={styles.taskInput}>
-            <h1>TaskInput</h1>
-        </div>
+        <form className={styles.taskInput}>
+            <input
+                className={styles.inputField}
+                type="text"
+                placeholder="Add a new task"
+            />
+            <button
+                className={styles.inputButton}
+                type="submit"
+            >
+                Create
+                <PlusCircleIcon size={16} />
+            </button>
+        </form>
     )
 }
