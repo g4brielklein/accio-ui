@@ -1,9 +1,8 @@
 .taskList {
-    border: 1px solid var(--blue-dark);
-
     display: flex;
     flex-direction: column;
     width: 46rem;
+    gap: 1.5rem;
 
     header {
         display: flex;
@@ -29,6 +28,16 @@
                 color: var(--grey-200);
                 font-weight: bold;
             }
+
+            &.secondary p {
+                color: var(--purple);
+            }
         }
+    }
+
+    .tasksContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
     }
 }
