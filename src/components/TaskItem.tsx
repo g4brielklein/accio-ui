@@ -1,11 +1,31 @@
+import { TrashIcon, CircleIcon, CheckCircleIcon } from "@phosphor-icons/react";
+
 import styles from './TaskItem.module.css';
 
-export function TaskItem(props) {
+export interface Task {
+    id: string;
+    title: string;
+    isDone: boolean;
+}
+
+interface TaskItemProps {
+    task: Task
+}
+
+export function TaskItem(props: TaskItemProps) {
     const { task } = props;
 
     return (
         <div className={styles.taskItem}>
-            <p className={styles.taskTitle}>{task.title}</p>
+            <div className={styles.taskInfo}>
+                <button>
+                    <CircleIcon size={24} />
+                </button>
+                <p className={styles.taskTitle}>{task.title}</p>
+            </div>
+            <button>
+                <TrashIcon size={24} />
+            </button>
         </div>
     )
 }
