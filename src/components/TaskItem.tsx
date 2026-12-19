@@ -19,12 +19,12 @@ export function TaskItem(props: TaskItemProps) {
         <div className={styles.taskItem}>
             <div className={styles.taskInfo}>
                 <button>
-                    <CircleIcon size={24} />
+                    <CircleIcon size={24} color="var(--blue)" />
                 </button>
                 <p className={styles.taskTitle}>{task.title}</p>
             </div>
             <button>
-                <TrashIcon size={24} />
+                <TrashIcon size={24} color="var(--grey-300)" />
             </button>
         </div>
     )
