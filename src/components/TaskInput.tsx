@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 
 import { PlusCircleIcon } from "@phosphor-icons/react";
 
@@ -28,7 +28,7 @@ export function TaskInput(props: TaskInputProps) {
         setTaskTitle('');
     }
 
-    function handleChangeTaskTitle(event) {
+    function handleChangeTaskTitle(event: ChangeEvent<HTMLInputElement>) {
         setTaskTitle(event?.target?.value)
     }
 
