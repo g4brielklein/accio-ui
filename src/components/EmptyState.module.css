@@ -1,0 +1,4 @@
+.emptyState {
+    display: flex;
+    flex-direction: column;
+}

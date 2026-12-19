@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { TaskItem, type Task } from './TaskItem';
+import { EmptyState } from './EmptyState';
 
 import styles from './TaskList.module.css';
 
@@ -39,7 +40,9 @@ export function TaskList() {
                 </div>
             </header>
             <div className={styles.tasksContainer}>
+                { !tasks.length && <EmptyState /> }
                 {
+                    !!tasks.length &&
                     tasks.map(task => (
                         <TaskItem
                             key={task.id}
