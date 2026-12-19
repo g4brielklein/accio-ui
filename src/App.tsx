@@ -10,15 +10,10 @@ import './global.css';
 import styles from './App.module.css';
 
 export function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   function addTask(newTaskProps: Task) {
-    console.log(newTaskProps)
-
-    const newTasks = [...tasks];
-    newTasks.push(newTaskProps);
-
-    setTasks(newTasks)
+    setTasks([...tasks, newTaskProps])
   }
 
   return (
