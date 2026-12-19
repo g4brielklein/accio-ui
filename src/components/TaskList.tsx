@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-import { TaskItem } from './TaskItem';
+import { TaskItem, type Task } from './TaskItem';
 
 import styles from './TaskList.module.css';
 
-const tasks = [ 
+const tasks: Task[] = [ 
     {
         id: crypto.randomUUID(),
         title: 'Create TaskInput component',
@@ -12,7 +12,7 @@ const tasks = [
     },
     {
         id: crypto.randomUUID(),
-        title: 'Create TaskList component',
+        title: 'Create TaskList component with a big title to see how the task card behaves when the title is bigger then one line only ',
         isDone: false,
     },
     {
