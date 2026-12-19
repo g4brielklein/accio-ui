@@ -5,27 +5,16 @@ import { EmptyState } from './EmptyState';
 
 import styles from './TaskList.module.css';
 
-const tasks: Task[] = [ 
-    {
-        id: crypto.randomUUID(),
-        title: 'Create TaskInput component',
-        isDone: false,
-    },
-    {
-        id: crypto.randomUUID(),
-        title: 'Create TaskList component with a big title to see how the task card behaves when the title is bigger then one line only ',
-        isDone: false,
-    },
-    {
-        id: crypto.randomUUID(),
-        title: 'Create TaskItem component',
-        isDone: false,
-    }
-];
+interface TaskListProps {
+    tasks: Task[]
+}
 
-export function TaskList() {
-    const [tasksCount, setTasksCount] = useState(5);
+export function TaskList(props: TaskListProps) {
+    const { tasks } = props;
+
     const [doneTasksCount, setDoneTasksCount] = useState(2);
+
+    const tasksCount = tasks.length;
 
     return (
         <main className={styles.taskList}>
