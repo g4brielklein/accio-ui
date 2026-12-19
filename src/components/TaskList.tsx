@@ -27,9 +27,9 @@ export function TaskList(props: TaskListProps) {
                 </div>
             </header>
             <div className={styles.tasksContainer}>
-                { !tasks.length && <EmptyState /> }
+                { !tasksCount && <EmptyState /> }
                 {
-                    !!tasks.length &&
+                    !!tasksCount &&
                     tasks.map(task => (
                         <TaskItem
                             key={task.id}
