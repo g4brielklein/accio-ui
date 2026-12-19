@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type MouseEvent } from "react";
 
 import { PlusCircleIcon } from "@phosphor-icons/react";
 
@@ -15,16 +15,16 @@ export function TaskInput(props: TaskInputProps) {
 
     const [taskTitle, setTaskTitle] = useState('');
 
-    function handleAddTask() {
+    function handleAddTask(event: MouseEvent) {
         event?.preventDefault();
 
-        const newTask = {
+        const newTaskProps = {
             id: crypto.randomUUID(),
             title: taskTitle,
             isDone: false,
         };
 
-        onAddTask(newTask);
+        onAddTask(newTaskProps);
         setTaskTitle('');
     }
 
