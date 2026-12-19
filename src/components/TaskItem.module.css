@@ -1,5 +1,29 @@
 .taskItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
     background: var(--grey-500);
     border-radius: 8px;
     padding: 1rem;
+
+    border: 1px solid var(--grey-400);
+
+    button {
+        background: transparent;
+        border: none;
+        line-height: 0;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    .taskInfo {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+
+        .taskTitle {
+            line-height: 1.4;
+        }
+    }
 }
