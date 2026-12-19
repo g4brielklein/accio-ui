@@ -10,16 +10,24 @@ export interface Task {
 
 interface TaskItemProps {
     task: Task
+    onDoneToggleTask: (taskId: string) => void
 }
 
 export function TaskItem(props: TaskItemProps) {
-    const { task } = props;
+    const { task, onDoneToggleTask } = props;
+
+    function handleDoneToggleTask() {
+        onDoneToggleTask(task.id);
+    }
 
     return (
         <div className={styles.taskItem}>
             <div className={styles.taskInfo}>
-                <button>
-                    <CircleIcon size={24} color="var(--blue)" />
+                <button
+                    onClick={handleDoneToggleTask}
+                >
+                    { !task.isDone && <CircleIcon size={24} color="var(--blue)" /> }
+                    { task.isDone && <CheckCircleIcon size={24} color="var(--purple-dark)" weight="fill" /> }
                 </button>
                 <p className={styles.taskTitle}>{task.title}</p>
             </div>

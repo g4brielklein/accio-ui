@@ -6,11 +6,12 @@ import { EmptyState } from './EmptyState';
 import styles from './TaskList.module.css';
 
 interface TaskListProps {
-    tasks: Task[]
+    tasks: Task[];
+    doneToggleTask: (taskId: string) => void;
 }
 
 export function TaskList(props: TaskListProps) {
-    const { tasks } = props;
+    const { tasks, doneToggleTask } = props;
 
     const [doneTasksCount, setDoneTasksCount] = useState(2);
 
@@ -36,6 +37,7 @@ export function TaskList(props: TaskListProps) {
                         <TaskItem
                             key={task.id}
                             task={task}
+                            onDoneToggleTask={doneToggleTask}
                         />
                     ))
                 }

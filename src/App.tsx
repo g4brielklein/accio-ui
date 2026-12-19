@@ -16,6 +16,17 @@ export function App() {
     setTasks([...tasks, newTaskProps])
   }
 
+    function doneToggleTask(taskId: string) {
+      const updatedTaskList = tasks.filter(task => {
+      if (task.id === taskId) {
+        task.isDone = !task.isDone
+      }
+      return task
+    });
+
+    setTasks(updatedTaskList);
+  }
+
   return (
     <div className={styles.app}>
       <Header />
@@ -25,7 +36,10 @@ export function App() {
       </div>
 
       <div className={styles.taskListWrapper}>
-        <TaskList tasks={tasks} />
+        <TaskList
+          tasks={tasks}
+          doneToggleTask={doneToggleTask}
+        />
       </div>
     </div>
   )
