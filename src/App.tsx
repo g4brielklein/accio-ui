@@ -16,13 +16,19 @@ export function App() {
     setTasks([...tasks, newTaskProps])
   }
 
-    function doneToggleTask(taskId: string) {
-      const updatedTaskList = tasks.filter(task => {
+  function doneToggleTask(taskId: string) {
+    const updatedTaskList = tasks.filter(task => {
       if (task.id === taskId) {
         task.isDone = !task.isDone
       }
       return task
     });
+
+    setTasks(updatedTaskList);
+  }
+
+  function deleteTask(taskId: string) {
+    const updatedTaskList = tasks.filter(task => task.id !== taskId);
 
     setTasks(updatedTaskList);
   }
@@ -39,6 +45,7 @@ export function App() {
         <TaskList
           tasks={tasks}
           doneToggleTask={doneToggleTask}
+          deleteTask={deleteTask}
         />
       </div>
     </div>

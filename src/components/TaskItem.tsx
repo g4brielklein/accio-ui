@@ -11,13 +11,18 @@ export interface Task {
 interface TaskItemProps {
     task: Task
     onDoneToggleTask: (taskId: string) => void
+    onDeleteTask: (taskId: string) => void
 }
 
 export function TaskItem(props: TaskItemProps) {
-    const { task, onDoneToggleTask } = props;
+    const { task, onDoneToggleTask, onDeleteTask } = props;
 
     function handleDoneToggleTask() {
         onDoneToggleTask(task.id);
+    }
+
+    function handleDeleteTask() {
+        onDeleteTask(task.id);
     }
 
     return (
@@ -31,7 +36,9 @@ export function TaskItem(props: TaskItemProps) {
                 </button>
                 <p className={styles.taskTitle}>{task.title}</p>
             </div>
-            <button>
+            <button
+                onClick={handleDeleteTask}
+            >
                 <TrashIcon size={24} color="var(--grey-300)" />
             </button>
         </div>

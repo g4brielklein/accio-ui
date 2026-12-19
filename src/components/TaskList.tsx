@@ -6,10 +6,11 @@ import styles from './TaskList.module.css';
 interface TaskListProps {
     tasks: Task[];
     doneToggleTask: (taskId: string) => void;
+    deleteTask: (taskId: string) => void;
 }
 
 export function TaskList(props: TaskListProps) {
-    const { tasks, doneToggleTask } = props;
+    const { tasks, doneToggleTask, deleteTask } = props;
 
     const tasksCount = tasks.length;
     const doneTasksCount = tasks.filter(task => task.isDone).length;
@@ -35,6 +36,7 @@ export function TaskList(props: TaskListProps) {
                             key={task.id}
                             task={task}
                             onDoneToggleTask={doneToggleTask}
+                            onDeleteTask={deleteTask}
                         />
                     ))
                 }
