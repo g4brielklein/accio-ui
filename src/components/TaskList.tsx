@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { TaskItem } from './TaskItem';
+
 import styles from './TaskList.module.css';
 
 const tasks = [ 
@@ -39,11 +41,11 @@ export function TaskList() {
             <div className={styles.tasksContainer}>
                 {
                     tasks.map(task => (
-                        <div 
+                        <TaskItem
                             key={task.id}
-                            style={{background: 'var(--grey-500)', borderRadius: '8px', padding: '1rem'}}
-                        >{task.title}</div>)
-                    )
+                            task={task}
+                        />
+                    ))
                 }
             </div>
         </main>

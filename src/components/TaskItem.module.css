@@ -1,0 +1,5 @@
+.taskItem {
+    background: var(--grey-500);
+    border-radius: 8px;
+    padding: 1rem;
+}
