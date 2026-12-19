@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import { TaskItem, type Task } from './TaskItem';
 import { EmptyState } from './EmptyState';
 
@@ -13,9 +11,8 @@ interface TaskListProps {
 export function TaskList(props: TaskListProps) {
     const { tasks, doneToggleTask } = props;
 
-    const [doneTasksCount, setDoneTasksCount] = useState(2);
-
     const tasksCount = tasks.length;
+    const doneTasksCount = tasks.filter(task => task.isDone).length;
 
     return (
         <main className={styles.taskList}>
