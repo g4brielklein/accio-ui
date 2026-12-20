@@ -18,6 +18,8 @@ export function TaskInput(props: TaskInputProps) {
     function handleAddTask(event: MouseEvent) {
         event?.preventDefault();
 
+        if (!taskTitle) return
+
         const newTaskProps = {
             id: crypto.randomUUID(),
             title: taskTitle,
