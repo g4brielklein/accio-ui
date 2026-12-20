@@ -31,6 +31,14 @@
         align-items: flex-start;
         gap: 0.75rem;
 
+        .doneTaskButtonIcon:hover {
+            fill: var(--purple);
+        }
+
+        .undoneTaskButtonIcon:hover {
+            fill: var(--blue-dark);
+        }
+
         .taskTitle {
             font-size: 0.875rem;
             line-height: 1.4;
