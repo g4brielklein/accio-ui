@@ -26,20 +26,24 @@ export function TaskItem(props: TaskItemProps) {
     }
 
     return (
-        <div className={styles.taskItem}>
+        <div className={`${styles.taskItem} ${task.isDone ? styles.done : ''}`}>
             <div className={styles.taskInfo}>
                 <button
                     onClick={handleDoneToggleTask}
                 >
-                    { !task.isDone && <CircleIcon size={24} color="var(--blue)" /> }
-                    { task.isDone && <CheckCircleIcon size={24} color="var(--purple-dark)" weight="fill" /> }
+                    { !task.isDone && <CircleIcon className={styles.undoneTaskButtonIcon} size={24} color="var(--blue)" /> }
+                    { task.isDone && <CheckCircleIcon className={styles.doneTaskButtonIcon} size={24} color="var(--purple-dark)" weight="fill" /> }
                 </button>
                 <p className={styles.taskTitle}>{task.title}</p>
             </div>
             <button
                 onClick={handleDeleteTask}
             >
-                <TrashIcon size={24} color="var(--grey-300)" />
+                <TrashIcon
+                    size={24}
+                    color="var(--grey-300)"
+                    className={styles.deleteButtonIcon}
+                />
             </button>
         </div>
     )
