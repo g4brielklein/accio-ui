@@ -6,7 +6,7 @@ export function Header() {
     return (
         <header className={styles.header}>
             <img className={styles.logo} src={accioLogo} />
-            <h1>accio</h1>
+            <h1 className={styles.appTitle}>accio</h1>
         </header>
     )
 }
