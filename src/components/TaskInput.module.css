@@ -13,6 +13,12 @@
         font-size: 1rem;
         color: var(--grey-300);
         line-height: 1.4;
+        border: 1px solid var(--grey-700);
+
+        &.filled {
+            border: 1px solid var(--purple-dark);
+            color: var(--grey-100);
+        }
     }
 
     .inputButton {

@@ -35,7 +35,7 @@ export function TaskInput(props: TaskInputProps) {
     return (
         <form className={styles.taskInput}>
             <input
-                className={styles.inputField}
+                className={`${styles.inputField} ${taskTitle ? styles.filled : ''}`}
                 type="text"
                 placeholder="Add a new task"
                 value={taskTitle}
